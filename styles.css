@@ -82,3 +82,9 @@ input[aria-invalid=true]{border-color:#d4442e}
 .count{font-size:14px;color:var(--soft);margin:0}
 .scene{height:auto;aspect-ratio:880/300}
 @media(max-width:600px){.scene{border-radius:14px}}
+/* payment box */
+.pay{background:var(--tint);border-left:4px solid var(--gold);border-radius:14px;padding:20px 22px;margin:8px 0 28px}
+.pay h3{margin-bottom:6px}.pay p{margin:0 0 10px}
+.pay dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 14px}
+.pay dt{font-size:14px;color:var(--soft)}.pay dd{margin:0;font-weight:700;white-space:nowrap}
+@media(max-width:520px){.pay dl{grid-template-columns:minmax(0,1fr)}}

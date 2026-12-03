@@ -16,7 +16,18 @@
  <main style="padding:clamp(16px,4vw,40px) 0 56px">
   <p class="eyebrow">Kollam, Kerala · March 2028</p>
   <h1 style="font-size:clamp(36px,6vw,52px)">Register your interest</h1>
-  <p class="muted">No commitment. This just helps us plan numbers, dates and bookings. About $2,200 per person all up.</p>
+  <p class="muted">Fill in your details below. This helps us plan numbers, dates and bookings. The trip costs about $2,200 per person all up.</p>
+  <div class="pay">
+   <h3>Secure your place</h3>
+   <p>Pay <strong>$100 per person</strong> by PayID to <strong>Manoj Mohan</strong>.</p>
+   <dl>
+    <div><dt>PayID (mobile)</dt><dd>0477 886 010</dd></div>
+    <div><dt>Account name</dt><dd>Manoj Mohan</dd></div>
+    <div><dt>Description</dt><dd>Your name(s)</dd></div>
+   </dl>
+   <p class="small">Please put your name in the payment description so we can match it to your registration.</p>
+   <p class="small" style="margin:0">Any questions? Call or message Manoj Mohan on <a href="tel:+61477886010">0477 886 010</a>.</p>
+  </div>
 
   <form id="form" novalidate>
    <div class="row">
@@ -35,10 +46,11 @@
   <div class="done" id="done" hidden>
    <h2 id="thanks">Thanks!</h2>
    <p class="muted" id="thanks2"></p>
+   <p id="thanks3" style="font-weight:500"></p>
    <a class="btn line" href="index.html">Back to the trip</a>
   </div>
  </main>
- <footer>Kollam 2028 · your details are only used to organise this trip</footer>
+ <footer>Kollam 2028 · your details are only used to organise this trip · questions: Manoj Mohan, 0477 886 010</footer>
 </div>
 
 <script src="config.js"></script>
@@ -88,7 +100,8 @@ document.getElementById("form").addEventListener("submit", async e => {
    body: JSON.stringify({groupSize:n, notes:document.getElementById("notes").value.trim(), people:list})});
   document.getElementById("form").hidden = true;
   document.getElementById("thanks").textContent = `Thanks, ${list[0].name.split(" ")[0]}!`;
-  document.getElementById("thanks2").textContent = `We've got ${n > 1 ? "all " + n + " of you" : "you"} down as interested. We'll be in touch with dates and next steps.`;
+  document.getElementById("thanks2").textContent = `We've got ${n > 1 ? "all " + n + " of you" : "you"} registered. We'll be in touch with dates and next steps.`;
+  document.getElementById("thanks3").textContent = `To secure your place${n > 1 ? "s" : ""}, please pay $${100*n} by PayID to Manoj Mohan (0477 886 010), with your name in the description.`;
   document.getElementById("done").hidden = false; window.scrollTo(0,0);
  } catch { show("Couldn't send. Please check your connection and try again."); btn.disabled = false; btn.textContent = "Register interest"; }
 });
