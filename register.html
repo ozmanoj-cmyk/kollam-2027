@@ -8,14 +8,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<style>.wrap{max-width:640px}</style>
+<style>
+.wrap{max-width:1120px}
+.reg{padding:clamp(16px,4vw,40px) 0 56px}
+.reg h1{font-size:clamp(36px,5vw,52px)}
+.pic{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin:4px 0 22px}
+.formcard{background:var(--tint);border-radius:22px;padding:clamp(20px,3vw,36px)}
+.formcard .person{border-color:var(--line)}
+@media(min-width:900px){
+ .reg{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:start}
+ .reg aside{position:sticky;top:24px}
+ .reg .pay dl{grid-template-columns:minmax(0,1fr);gap:6px}
+ .reg .pay dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:6px 0}
+ .reg .pay dt{font-size:15px}
+}
+@media(max-width:899px){.pic{display:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
  <header class="top"><b>Kollam 2028</b><a href="index.html">← About the trip</a></header>
- <main style="padding:clamp(16px,4vw,40px) 0 56px">
+ <main class="reg">
+  <aside>
   <p class="eyebrow">Kollam, Kerala · March 2028</p>
-  <h1 style="font-size:clamp(36px,6vw,52px)">Register your interest</h1>
+  <h1>Register your interest</h1>
   <p class="muted">Fill in your details below. This helps us plan numbers, dates and bookings. The trip costs about $2,200 per person all up.</p>
   <div class="pay">
    <h3>Secure your place</h3>
@@ -26,9 +42,12 @@
     <div><dt>Description</dt><dd>Your name(s)</dd></div>
    </dl>
    <p class="small">Please put your name in the payment description so we can match it to your registration.</p>
-   <p class="small" style="margin:0">Any questions? Call or message Manoj Mohan on <a href="tel:+61477886010">0477 886 010</a>.</p>
+   <p class="small" style="margin:0">Any questions? Call or message Manoj Mohan on <a href="tel:+61477886010" style="white-space:nowrap">0477 886 010</a>.</p>
   </div>
+  <img class="pic" src="photos/kollam-03-sm.jpg" alt="Dusk on the backwaters beside a houseboat" loading="lazy">
+  </aside>
 
+  <div class="formcard">
   <form id="form" novalidate>
    <div class="row">
     <label for="count">How many people, including you?</label>
@@ -48,6 +67,7 @@
    <p class="muted" id="thanks2"></p>
    <p id="thanks3" style="font-weight:500"></p>
    <a class="btn line" href="index.html">Back to the trip</a>
+  </div>
   </div>
  </main>
  <footer>Kollam 2028 · your details are only used to organise this trip · questions: Manoj Mohan, 0477 886 010</footer>

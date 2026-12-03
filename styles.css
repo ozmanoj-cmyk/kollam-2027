@@ -4,8 +4,9 @@
    COLOUR and TYPE: white ground, lagoon teal ink accent, one marigold button; Anek Malayalam
    LAYOUT: single centred column, generous space, thin rules between sections */
 :root{color-scheme:light dark;
- --bg:light-dark(#ffffff,#0b1817);--ink:light-dark(#142120,#e8f0ee);--soft:light-dark(#5a6b68,#9fb3ae);
- --teal:light-dark(#0d4a46,#6cc5bc);--gold:#f2a31b;--line:light-dark(#e3eae8,#1f3634);--tint:light-dark(#f4f8f7,#122423)}
+ --bg:#ffffff;--ink:#142120;--soft:#5a6b68;--teal:#0d4a46;--gold:#f2a31b;--line:#e3eae8;--tint:#f4f8f7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1817;--ink:#e8f0ee;--soft:#9fb3ae;--teal:#6cc5bc;--line:#1f3634;--tint:#122423}}
+:root[data-theme=dark]{--bg:#0b1817;--ink:#e8f0ee;--soft:#9fb3ae;--teal:#6cc5bc;--line:#1f3634;--tint:#122423}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -55,7 +56,7 @@ form{margin-top:8px}
 label{display:block;font-weight:500;font-size:16px;margin:0 0 6px}
 input,select,textarea{width:100%;min-height:50px;font:16px/1.4 "Anek Malayalam",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px}
 textarea{min-height:96px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 22%,transparent)}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(13,74,70,.22)}
 input[aria-invalid=true]{border-color:#d4442e}
 .row{margin-bottom:18px}
 .person{border-top:1px solid var(--line);padding-top:22px;margin-top:8px}
