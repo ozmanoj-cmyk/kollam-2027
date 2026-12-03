@@ -7,7 +7,7 @@
 function doPost(e) {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(['Submitted', 'Group ID', 'Group size', 'Person #', 'Name', 'Email', 'Phone', 'Notes']);
+    sheet.appendRow(['Submitted', 'Group ID', 'Group size', 'Person #', 'Name', 'Email', 'Phone', 'Notes', 'Paid?']);
   }
   const d = JSON.parse(e.postData.contents);
   const group = Utilities.getUuid().slice(0, 8);
