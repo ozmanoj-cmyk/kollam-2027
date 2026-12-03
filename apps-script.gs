@@ -1,7 +1,7 @@
 /**
- * Kollam 2027 – registration collector
+ * Kollam 2028 – registration collector
  * Paste this into Extensions → Apps Script of a Google Sheet, then Deploy → New deployment → Web app
- * (Execute as: Me, Who has access: Anyone). Copy the web-app URL into FORM_ENDPOINT in index.html.
+ * (Execute as: Me, Who has access: Anyone). Copy the web-app URL into FORM_ENDPOINT in config.js.
  * Each person becomes one row; people in the same group share a Group ID.
  */
 function doPost(e) {
