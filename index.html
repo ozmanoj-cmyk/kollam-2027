@@ -10,62 +10,27 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
- <header class="top"><b>Kollam 2028</b><a href="register.html">Register →</a></header>
+<div class="wrap"><header class="top"><b>Kollam 2028</b><a href="register.html">Register →</a></header></div>
 
- <main>
- <div style="padding:clamp(24px,5vw,56px) 0 clamp(40px,6vw,72px)">
+<div class="hero" id="hero" aria-roledescription="carousel" aria-label="Photos of Kollam">
+ <div class="slides" id="slides" tabindex="0"></div>
+ <div class="shade"></div>
+ <div class="intro">
   <p class="eyebrow">A friends' trip · March 2028</p>
   <h1>Kollam, Kerala</h1>
   <p class="lead">Backwaters, beaches and hill country on India's south-west coast. Come along!</p>
   <a class="btn" href="register.html">Register your interest</a>
-  <svg class="scene" viewBox="0 0 880 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sunset on the backwaters: a cashew branch, a kalaripayattu fighter with a staff, a houseboat and a Chinese fishing net">
-   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7cf7a"/><stop offset="1" stop-color="#f29a3a"/></linearGradient>
-    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6460"/><stop offset="1" stop-color="#0d3b39"/></linearGradient>
-    <linearGradient id="apple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b62c"/><stop offset="1" stop-color="#e0452a"/></linearGradient>
-    <g id="palm" fill="#0d2b29"><path d="M0 0C4-40 3-80 10-120" stroke="#0d2b29" stroke-width="5" fill="none" stroke-linecap="round"/><g transform="translate(10 -120)"><path d="M0 0C-20-14-48-8-64 12-40 0-20 0 0 0Z"/><path d="M0 0C20-16 50-10 66 10 42-2 20-2 0 0Z"/><path d="M0 0C-8-24-28-36-48-34-28-24-12-14 0 0Z"/><path d="M0 0C10-24 32-34 50-30 30-22 14-12 0 0Z"/><path d="M0 0C-14 8-28 28-30 46-20 28-10 14 0 0Z"/></g></g>
-    <path id="leaf" d="M0 0C10-10 34-12 46 0 34 10 10 10 0 0Z"/>
-    <g id="cashew"><path d="M0-14V0" stroke="#4a3320" stroke-width="2"/><path d="M-12 0C-15 18-8 32 0 34 8 32 15 18 12 0 8-6-8-6-12 0Z" fill="url(#apple)"/><path d="M-4 4C-6 12-5 20-2 26" stroke="#fff3c4" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/><path d="M-5 33C-11 42-4 52 4 48 9 45 3 41 6 34Z" fill="#9a9a62"/></g>
-   </defs>
-   <rect width="880" height="300" fill="url(#sky)"/>
-   <path d="M300 186C360 150 420 140 480 160S600 140 680 168L700 186Z" fill="#e58a3c" opacity=".55"/>
-   <circle cx="590" cy="188" r="44" fill="#fff0c4"/>
-   <path d="M0 196C140 186 300 192 460 186S760 192 880 188V210H0Z" fill="#2c5a3c"/>
-   <rect y="206" width="880" height="94" fill="url(#lake)"/>
-   <g fill="#fff0c4" opacity=".5"><rect x="550" y="222" width="80" height="2" rx="1"/><rect x="535" y="238" width="110" height="2" rx="1"/><rect x="560" y="256" width="60" height="2" rx="1"/></g>
-   <use href="#palm" transform="translate(300 200) scale(.6)"/><use href="#palm" transform="translate(470 192) scale(.45)"/>
-   <!-- bank with kalaripayattu fighter -->
-   <path d="M0 236C70 226 170 226 280 240 300 250 300 300 300 300H0Z" fill="#163f2c"/>
-   <use href="#palm" transform="translate(40 232) scale(1.05)"/><use href="#palm" transform="translate(255 238) scale(.8)"/>
-   <g stroke="#0d2b29" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M150 196L120 232M150 196L178 200 184 232" stroke-width="7"/>
-    <path d="M150 196L156 166" stroke-width="11"/>
-    <path d="M155 170L138 152M157 170L176 160" stroke-width="5"/>
-    <path d="M118 150L200 160" stroke-width="3.5"/>
-   </g>
-   <circle cx="160" cy="155" r="7" fill="#0d2b29"/>
-   <ellipse cx="152" cy="234" rx="40" ry="3" fill="#0d2b29" opacity=".4"/>
-   <!-- cashew branch -->
-   <path d="M-10 18C40 30 90 36 170 62" stroke="#4a3320" stroke-width="6" fill="none" stroke-linecap="round"/>
-   <g fill="#2f6b3f"><use href="#leaf" transform="translate(30 26) rotate(-30)"/><use href="#leaf" transform="translate(70 34) rotate(20)"/><use href="#leaf" transform="translate(110 44) rotate(-40)"/><use href="#leaf" transform="translate(150 56) rotate(25)"/></g>
-   <g fill="#3f8a4f"><use href="#leaf" transform="translate(50 30) rotate(60)"/><use href="#leaf" transform="translate(132 52) rotate(70)"/><use href="#leaf" transform="translate(165 62) rotate(-10)"/></g>
-   <use href="#cashew" transform="translate(88 52)"/><use href="#cashew" transform="translate(126 64) scale(.85)"/>
-   <!-- houseboat (kettuvallam) -->
-   <g transform="translate(360 252)">
-    <ellipse cx="96" cy="14" rx="120" ry="5" fill="#0d2b29" opacity=".35"/>
-    <path d="M-14-12C10 8 180 8 206-12L200 0C180 14 14 14-8 0Z" fill="#2a1a0e"/>
-    <path d="M14 0C16-26 52-36 96-36S176-26 178 0Z" fill="#7a4d26"/>
-    <g stroke="#c58a4a" stroke-width="1.5" opacity=".7"><path d="M40-28V0M68-34V0M96-36V0M124-34V0M152-28V0"/></g>
-    <g fill="#2a1a0e"><rect x="46" y="-16" width="14" height="12" rx="2"/><rect x="82" y="-18" width="14" height="14" rx="2"/><rect x="118" y="-16" width="14" height="12" rx="2"/></g>
-    <rect x="48" y="-14" width="10" height="8" fill="#ffcf5c" opacity=".85"/><rect x="120" y="-14" width="10" height="8" fill="#ffcf5c" opacity=".85"/>
-   </g>
-   <!-- Chinese fishing net -->
-   <g stroke="#0d2b29" stroke-width="4" fill="none" stroke-linecap="round"><path d="M745 214L805 112M805 112L695 144M805 112L865 200M695 144C709 166 731 178 753 178 767 178 775 164 775 142M735 214H790"/></g>
-   <g stroke="#0d2b29" stroke-width="1.2" opacity=".7"><path d="M700 150L772 147M708 162L770 160M720 172L765 171M716 150L735 177M738 148L752 178M756 147L766 176"/></g>
-   <g fill="#0d2b29"><circle cx="860" cy="196" r="6"/><circle cx="850" cy="186" r="5"/></g>
-  </svg>
  </div>
+ <div class="ctrl">
+  <span class="cap" id="cap" aria-live="polite"></span>
+  <div class="dots" id="dots"></div>
+  <button type="button" id="hprev" aria-label="Previous photo">←</button><button type="button" id="hnext" aria-label="Next photo">→</button><button type="button" id="hplay" aria-label="Pause slideshow">❚❚</button>
+ </div>
+</div>
+<p class="wrap credit small muted">Photos by Manoj Mohan</p>
+
+<div class="wrap">
+ <main>
 
  <section id="about">
   <h2>Why Kollam?</h2>
@@ -124,6 +89,42 @@
 </div>
 
 <script src="config.js"></script>
+<script>
+{
+const photos = [
+ ["Sunset over the backwaters","50% 55%"],["Golden hour on the coast","50% 45%"],["Dusk beside a houseboat","30% 50%"],
+ ["Fishermen hauling in the nets","50% 60%"],["Waves meeting the shore, from above","50% 50%"],["Palm-fringed backwaters","70% 50%"],
+ ["A Chinese fishing net, with egrets keeping watch","50% 62%"],["Casting a net from a country canoe","55% 50%"],["Red sand and turquoise sea","50% 60%"],
+ ["Palms at last light","50% 55%"],["Arabian Sea surf","50% 55%"],["The beachfront from above","50% 50%"],
+ ["Evening sky","50% 60%"],["Thechi (ixora) after the rain","50% 50%"],["A spiny murex shell on the sand","40% 50%"]
+];
+const slides = document.getElementById("slides"), dots = document.getElementById("dots"), cap = document.getElementById("cap");
+const pad = n => String(n).padStart(2,"0");
+slides.innerHTML = photos.map(([c,pos],i) => `<figure class="slide"><img src="photos/kollam-${pad(i+1)}.jpg" srcset="photos/kollam-${pad(i+1)}-sm.jpg 800w, photos/kollam-${pad(i+1)}.jpg 1600w" sizes="100vw" alt="${c}" style="object-position:${pos}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></figure>`).join("");
+dots.innerHTML = photos.map((p,i) => `<button type="button" aria-label="Photo ${i+1} of ${photos.length}"></button>`).join("");
+const dotEls = [...dots.children];
+let cur = 0, timer = null, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+const go = i => { cur = (i + photos.length) % photos.length; cap.textContent = photos[cur][0]; dotEls.forEach((d,k) => d.setAttribute("aria-current", k === cur)); slides.scrollTo({left: cur * slides.clientWidth, behavior: "smooth"}); };
+const mark = () => {
+ const i = Math.round(slides.scrollLeft / slides.clientWidth);
+ if (i !== cur) cur = i;
+ cap.textContent = photos[cur][0];
+ dotEls.forEach((d,k) => d.setAttribute("aria-current", k === cur));
+};
+const play = btn => { clearInterval(timer); if (playing) timer = setInterval(() => go(cur + 1), 5500);
+ const b = document.getElementById("hplay"); b.textContent = playing ? "❚❚" : "▶"; b.setAttribute("aria-label", playing ? "Pause slideshow" : "Play slideshow"); };
+const stop = () => { playing = false; play(); };
+document.getElementById("hprev").addEventListener("click", () => { stop(); go(cur - 1); });
+document.getElementById("hnext").addEventListener("click", () => { stop(); go(cur + 1); });
+document.getElementById("hplay").addEventListener("click", () => { playing = !playing; play(); });
+dotEls.forEach((d,k) => d.addEventListener("click", () => { stop(); go(k); }));
+slides.addEventListener("keydown", e => { if (e.key === "ArrowRight"){ e.preventDefault(); stop(); go(cur+1); } if (e.key === "ArrowLeft"){ e.preventDefault(); stop(); go(cur-1); } });
+slides.addEventListener("pointerdown", stop, {passive:true});
+let settle; slides.addEventListener("scroll", () => { clearTimeout(settle); settle = setTimeout(mark, 120); }, {passive:true});
+const hro = new ResizeObserver(() => slides.scrollTo({left: cur * slides.clientWidth})); hro.observe(slides);
+mark(); play();
+}
+</script>
 <script src="qrcode.js"></script>
 <script>
 {
