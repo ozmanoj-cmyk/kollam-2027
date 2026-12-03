@@ -1,4 +1,4 @@
-# Kollam 2027 – interest website
+# Kollam 2028 – interest website
 
 - `index.html` – landing page (about Kollam, activities, budget, share QR code)
 - `register.html` – registration form (group size → name, email, phone for each person)
