@@ -22,8 +22,8 @@ body{font-family:"Anek Malayalam",sans-serif;color:#142120;background:#fff}
 <p class="foot">Refundable $100 per person secures your place<br>Questions? <b>Manoj Mohan · 0477 886 010</b></p></div></div>
 <script src="../qrcode.js"></script><script>
 const home=location.hash==="#home";
-const url=home?"https://ozmanoj-cmyk.github.io/kollam-2027/":"https://ozmanoj-cmyk.github.io/kollam-2027/register.html";
-if(home){document.getElementById("head").textContent="Scan to see the trip";document.querySelector(".photo").style.backgroundImage="url(../photos/kollam-02.jpg)";}
+const url=home?"https://tinyurl.com/bddv9zac":"https://ozmanoj-cmyk.github.io/kollam-2027/register.html";
+if(home){document.getElementById("head").textContent="Scan to see the trip";document.querySelector(".url").textContent="tinyurl.com/bddv9zac";document.querySelector(".photo").style.backgroundImage="url(../photos/kollam-02.jpg)";}
 const q=qrcode(0,"M");q.addData(url);q.make();
 document.getElementById("qr").innerHTML=q.createSvgTag({cellSize:10,margin:0,scalable:true});
 document.querySelectorAll("#qr path,#qr rect").forEach(e=>{if(e.getAttribute("fill")==="black")e.setAttribute("fill","#0b2a28")});
