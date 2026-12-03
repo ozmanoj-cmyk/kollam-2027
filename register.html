@@ -19,7 +19,7 @@
   <p class="muted">Fill in your details below. This helps us plan numbers, dates and bookings. The trip costs about $2,200 per person all up.</p>
   <div class="pay">
    <h3>Secure your place</h3>
-   <p>Pay <strong>$100 per person</strong> by PayID to <strong>Manoj Mohan</strong>.</p>
+   <p>Pay a <strong>refundable $100 per person</strong> by PayID to <strong>Manoj Mohan</strong>.</p>
    <dl>
     <div><dt>PayID (mobile)</dt><dd>0477 886 010</dd></div>
     <div><dt>Account name</dt><dd>Manoj Mohan</dd></div>
@@ -101,7 +101,7 @@ document.getElementById("form").addEventListener("submit", async e => {
   document.getElementById("form").hidden = true;
   document.getElementById("thanks").textContent = `Thanks, ${list[0].name.split(" ")[0]}!`;
   document.getElementById("thanks2").textContent = `We've got ${n > 1 ? "all " + n + " of you" : "you"} registered. We'll be in touch with dates and next steps.`;
-  document.getElementById("thanks3").textContent = `To secure your place${n > 1 ? "s" : ""}, please pay $${100*n} by PayID to Manoj Mohan (0477 886 010), with your name in the description.`;
+  document.getElementById("thanks3").textContent = `To secure your place${n > 1 ? "s" : ""}, please pay $${100*n} (refundable) by PayID to Manoj Mohan (0477 886 010), with your name in the description.`;
   document.getElementById("done").hidden = false; window.scrollTo(0,0);
  } catch { show("Couldn't send. Please check your connection and try again."); btn.disabled = false; btn.textContent = "Register interest"; }
 });
