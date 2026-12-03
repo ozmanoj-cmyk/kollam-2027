@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Anek Malayalam",sans-serif;color:#142120;background:#fff}
+.card{width:var(--w);height:var(--h);display:flex;flex-direction:column;overflow:hidden;background:#fff}
+.photo{height:var(--ph);background:url(../photos/kollam-01.jpg) center 55%/cover;position:relative}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,15,14,.75),rgba(5,15,14,0) 70%)}
+.photo div{position:absolute;left:var(--pad);bottom:calc(var(--pad)*.6);z-index:1;color:#fff}
+.photo small{font-size:var(--s1);opacity:.9}.photo h1{margin:0;font-size:var(--t);line-height:1.05}
+.body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--pad)}
+.body h2{margin:0 0 .5em;font-size:var(--s2)}
+.qr{width:var(--q);height:var(--q);padding:calc(var(--q)*.05);border:2px solid #e3eae8;border-radius:calc(var(--q)*.06)}
+.qr svg{width:100%;height:100%;display:block}
+.url{margin:.9em 0 0;font-size:var(--s1);color:#0d4a46;font-weight:500}
+.foot{margin-top:auto;font-size:var(--s1);color:#5a6b68;padding-top:.6em}
+.foot b{color:#142120}
+</style></head><body>
+<div class="card"><div class="photo"><div><small>A friends' trip · March 2028</small><h1>Kollam, Kerala</h1></div></div>
+<div class="body"><h2>Scan to register your interest</h2><div class="qr" id="qr"></div>
+<p class="url">ozmanoj-cmyk.github.io/kollam-2027</p>
+<p class="foot">Refundable $100 per person secures your place<br>Questions? <b>Manoj Mohan · 0477 886 010</b></p></div></div>
+<script src="../qrcode.js"></script><script>
+const q=qrcode(0,"M");q.addData("https://ozmanoj-cmyk.github.io/kollam-2027/register.html");q.make();
+document.getElementById("qr").innerHTML=q.createSvgTag({cellSize:10,margin:0,scalable:true});
+document.querySelectorAll("#qr path,#qr rect").forEach(e=>{if(e.getAttribute("fill")==="black")e.setAttribute("fill","#0b2a28")});
+</script></body></html>
