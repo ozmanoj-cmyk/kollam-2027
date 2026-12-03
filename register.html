@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register · Kollam 2027</title>
+<meta name="description" content="Register your interest in the Kollam, Kerala trip in March 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>.wrap{max-width:640px}</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="top"><b>Kollam 2027</b><a href="index.html">← About the trip</a></header>
+ <main style="padding:clamp(16px,4vw,40px) 0 56px">
+  <p class="eyebrow">Kollam, Kerala · March 2027</p>
+  <h1 style="font-size:clamp(36px,6vw,52px)">Register your interest</h1>
+  <p class="muted">No commitment. This just helps us plan numbers, dates and bookings. About $2,200 per person all up.</p>
+
+  <form id="form" novalidate>
+   <div class="row">
+    <label for="count">How many people, including you?</label>
+    <select id="count"></select>
+   </div>
+   <div id="people"></div>
+   <div class="row" style="margin-top:8px">
+    <label for="notes">Anything else? <span class="muted">(optional)</span></label>
+    <textarea id="notes" maxlength="500" placeholder="Preferred dates, activities you're keen on, questions…"></textarea>
+   </div>
+   <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="btn" type="submit" id="submit" style="width:100%">Register interest</button>
+   <div id="msg" role="status" aria-live="polite"></div>
+  </form>
+  <div class="done" id="done" hidden>
+   <h2 id="thanks">Thanks!</h2>
+   <p class="muted" id="thanks2"></p>
+   <a class="btn line" href="index.html">Back to the trip</a>
+  </div>
+ </main>
+ <footer>Kollam 2027 · your details are only used to organise this trip</footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+{
+const MAX = 10, cfg = window.TRIP || {};
+const sel = document.getElementById("count"), people = document.getElementById("people");
+sel.innerHTML = Array.from({length:MAX},(_,k)=>`<option value="${k+1}">${k ? (k+1)+" people" : "Just me"}</option>`).join("");
+const keep = {};
+function render(){
+ people.querySelectorAll("input").forEach(i => keep[i.id] = i.value);
+ const n = +sel.value;
+ people.innerHTML = Array.from({length:n},(_,k)=>{
+  const p = k+1, ac = f => k ? "off" : f;
+  return `<div class="person"><h3>${k ? "Person "+p : n > 1 ? "You" : "Your details"}</h3>
+   <div class="row"><label for="n${p}">Full name</label><input id="n${p}" autocomplete="${ac("name")}"></div>
+   <div class="two">
+    <div class="row"><label for="e${p}">Email</label><input id="e${p}" type="email" inputmode="email" autocomplete="${ac("email")}"></div>
+    <div class="row"><label for="p${p}">Phone</label><input id="p${p}" type="tel" inputmode="tel" autocomplete="${ac("tel")}" placeholder="+61 400 000 000"></div>
+   </div></div>`;}).join("");
+ people.querySelectorAll("input").forEach(i => { if (keep[i.id]) i.value = keep[i.id]; });
+}
+sel.addEventListener("change", render); render();
+
+const msg = document.getElementById("msg");
+const show = t => { msg.className = "msg err"; msg.textContent = t; };
+const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const phoneOk = v => v.replace(/\D/g,"").length >= 8;
+
+document.getElementById("form").addEventListener("submit", async e => {
+ e.preventDefault();
+ if (document.getElementById("website").value) return;
+ const n = +sel.value, list = []; let first = null;
+ for (let p = 1; p <= n; p++){
+  const f = ["n","e","p"].map(x => document.getElementById(x+p));
+  const [nm, em, ph] = f.map(i => i.value.trim());
+  const bad = [!nm, !emailOk(em), !phoneOk(ph)];
+  f.forEach((i,k) => i.setAttribute("aria-invalid", bad[k]));
+  if (!first && bad.some(Boolean)) first = f[bad.indexOf(true)];
+  list.push({name:nm, email:em, phone:ph});
+ }
+ if (first){ show("Please check the highlighted fields. Everyone needs a name, email and phone number (with country code)."); first.focus(); return; }
+ if (!cfg.FORM_ENDPOINT){ show("This form isn't connected yet, so nothing was saved. Please let the organiser know."); return; }
+ const btn = document.getElementById("submit"); btn.disabled = true; btn.textContent = "Sending…";
+ try {
+  await fetch(cfg.FORM_ENDPOINT, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"},
+   body: JSON.stringify({groupSize:n, notes:document.getElementById("notes").value.trim(), people:list})});
+  document.getElementById("form").hidden = true;
+  document.getElementById("thanks").textContent = `Thanks, ${list[0].name.split(" ")[0]}!`;
+  document.getElementById("thanks2").textContent = `We've got ${n > 1 ? "all " + n + " of you" : "you"} down as interested. We'll be in touch with dates and next steps.`;
+  document.getElementById("done").hidden = false; window.scrollTo(0,0);
+ } catch { show("Couldn't send. Please check your connection and try again."); btn.disabled = false; btn.textContent = "Register interest"; }
+});
+}
+</script>
+</body>
+</html>
